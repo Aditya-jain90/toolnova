@@ -1,1 +1,153 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover the best AI tools for free.">
+<title>ToolNova - AI Tools Directory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7fc;color:#202039}
+header{padding:20px 6%;background:white;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#6945df}
+header a{color:#333;text-decoration:none}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(130deg,#e9e3ff,#f7f4ff)}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero h1 span{color:#6945df}
+.hero p{color:#666;line-height:1.6}
+.search{max-width:500px;margin:25px auto;display:flex;background:white;padding:6px;border-radius:12px}
+.search input{flex:1;min-width:0;padding:13px;border:0;outline:none}
+.search button{background:#6945df;color:white;border:0;border-radius:8px;padding:12px}
+section{padding:35px 6%}
+h2{font-size:25px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.filters button{padding:10px 15px;border:1px solid #ddd;border-radius:20px;background:white}
+.filters button.active{background:#6945df;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:15px;border:1px solid #eee}
+.icon{font-size:32px}
+.card h3{margin:12px 0}
+.card p{color:#666;line-height:1.6;font-size:14px;min-height:45px}
+.tag{color:#6945df;background:#eeeaff;padding:6px 10px;border-radius:15px;font-size:12px}
+.visit{display:block;text-align:center;background:#6945df;color:white;text-decoration:none;padding:12px;border-radius:8px;margin-top:18px}
+footer{text-align:center;background:#17152b;color:white;padding:30px}
+footer p{color:#ccc;font-size:13px}
+@media(max-width:500px){.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ ToolNova</div>
+<a href="#tools">Explore Tools</a>
+</header>
+
+<div class="hero">
+<h1>Discover the Best <span>AI Tools</span></h1>
+<p>Find powerful AI tools to create, learn and work smarter.</p>
+<div class="search">
+<input id="search" placeholder="Search AI tools...">
+<button onclick="filterTools()">Search</button>
+</div>
+</div>
+
+<section id="tools">
+<h2>Explore AI Tools ✨</h2>
+
+<div class="filters">
+<button class="active" onclick="choose('All',this)">All</button>
+<button onclick="choose('Writing',this)">Writing</button>
+<button onclick="choose('Image',this)">Image</button>
+<button onclick="choose('Video',this)">Video</button>
+<button onclick="choose('Study',this)">Study</button>
+<button onclick="choose('Coding',this)">Coding</button>
+</div>
+
+<div class="grid" id="grid">
+
+<div class="card" data-category="Writing">
+<div class="icon">🤖</div>
+<h3>ChatGPT</h3>
+<p>AI assistant for writing, learning and brainstorming.</p>
+<span class="tag">Writing</span>
+<a class="visit" href="https://chatgpt.com/" target="_blank">Visit Tool ↗</a>
+</div>
+
+<div class="card" data-category="Image">
+<div class="icon">🎨</div>
+<h3>Canva</h3>
+<p>Create beautiful graphics and presentations.</p>
+<span class="tag">Image</span>
+<a class="visit" href="https://www.canva.com/" target="_blank">Visit Tool ↗</a>
+</div>
+
+<div class="card" data-category="Video">
+<div class="icon">🎬</div>
+<h3>Runway</h3>
+<p>Explore AI video generation and editing.</p>
+<span class="tag">Video</span>
+<a class="visit" href="https://runwayml.com/" target="_blank">Visit Tool ↗</a>
+</div>
+
+<div class="card" data-category="Study">
+<div class="icon">📚</div>
+<h3>Khan Academy</h3>
+<p>Learn mathematics, science and other subjects.</p>
+<span class="tag">Study</span>
+<a class="visit" href="https://www.khanacademy.org/" target="_blank">Visit Tool ↗</a>
+</div>
+
+<div class="card" data-category="Coding">
+<div class="icon">💻</div>
+<h3>GitHub</h3>
+<p>Build projects and collaborate on code.</p>
+<span class="tag">Coding</span>
+<a class="visit" href="https://github.com/" target="_blank">Visit Tool ↗</a>
+</div>
+
+<div class="card" data-category="Writing">
+<div class="icon">✍️</div>
+<h3>Grammarly</h3>
+<p>Improve your writing and grammar.</p>
+<span class="tag">Writing</span>
+<a class="visit" href="https://www.grammarly.com/" target="_blank">Visit Tool ↗</a>
+</div>
+
+</div>
+<p id="empty" style="display:none">No tools found!</p>
+</section>
+
+<footer>
+<h2>✦ ToolNova</h2>
+<p>Discover smarter ways to work and learn.</p>
+<p>Independent AI tools directory.</p>
+<p>© 2026 ToolNova. All rights reserved.</p>
+</footer>
+
+<script>
+let category="All";
+
+function filterTools(){
+let q=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+let count=0;
+cards.forEach(card=>{
+let show=(category==="All"||card.dataset.category===category)&&card.innerText.toLowerCase().includes(q);
+card.style.display=show?"block":"none";
+if(show)count++;
+});
+document.getElementById("empty").style.display=count?"none":"block";
+}
+
+function choose(value,btn){
+category=value;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+filterTools();
+}
+document.getElementById("search").addEventListener("input",filterTools);
+</script>
+</body>
+</html>
+
